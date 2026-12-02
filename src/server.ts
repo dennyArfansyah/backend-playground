@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { readFile, writeFile } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
 
 type Expense = { id: number; title: string; amount: number };
 
@@ -25,6 +26,23 @@ const server = createServer(async (req, res) => {
     const expenses = await loadExpenses();
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify(expenses));
+    return;
+  }
+
+  if (req.method === "GET" && req.url === "/slow-blocking") {
+    const end = Date.now() + 10000; // 5 seconds
+    while (Date.now() < end) {
+      // Simulate slow operation
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "blocking selesai" }));
+    return;
+  }
+
+  if (req.method === "GET" && req.url === "/slow-async") {
+    await sleep(10000); // 10 seconds
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "Async operation completed" }));
     return;
   }
 
