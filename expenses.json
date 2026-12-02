@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "Kopi",
+    "amount": 25000
+  },
+  {
+    "id": 2,
+    "title": "Kopi",
+    "amount": 25000
+  },
+  {
+    "id": 3,
+    "title": "Kopi",
+    "amount": 25000
+  },
+  {
+    "id": 4,
+    "title": "Thai Tea",
+    "amount": 30000
+  }
+]
